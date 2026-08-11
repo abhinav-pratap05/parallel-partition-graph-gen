@@ -1,0 +1,16 @@
+# Build outputs
+*.exe
+*.out
+*.o
+*.obj
+
+# CUDA generated files
+*.ptx
+*.cubin
+
+# IDE settings
+.vscode/
+.idea/
+
+# Logs
+*.log
