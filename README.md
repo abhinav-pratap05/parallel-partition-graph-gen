@@ -1,7 +1,7 @@
 # Partition Graph Generator
 
-This project studies **integer partition generation** and **partition
-graph construction** using both **CUDA** and **OpenMP** implementations.
+This project studies **integer partition generation**,parallel partition generation,
+and **partition graph construction** using both **CUDA** and **OpenMP** implementations.
 A partition graph contains one node per integer partition of `n` and a
 directed edge `P → Q` whenever `Q` is obtained from `P` by splitting one
 part into two smaller parts.
@@ -10,6 +10,7 @@ The repository contains four independent implementations designed to
 compare:
 
 - GPU vs. CPU execution,
+- **parallel partition generation on GPU threads vs. parallel partition generation on CPU threads*
 - BFS-based local-move enumeration vs. recursive enumeration,
 - trie-based deduplication vs. flat-array generation, and
 - split-derived edge construction vs. all-pairs edge checking.
@@ -75,9 +76,9 @@ speedup, not as a parallel version itself.
 
 | File | Runs on | Output | Notes |
 |------|----------|--------|-------|
-| `src/partition_cuda.cu` | GPU (CUDA) | Partitions only | BFS with local moves and linear-scan deduplication |
-| `src/partition_graph.cu` | GPU (CUDA) | Full partition graph | Recursive enumeration, split-derived edges, trie deduplication |
-| `src/partition_graph_omp.cpp` | CPU (OpenMP) | Full partition graph | DP counts, flat arrays, parallel generation, all-pairs edge check |
+| `src/partition_cuda.cu` | GPU (CUDA) | Partitions only |**Parallel partition generation on GPU threads** using BFS with local moves and linear-scan deduplication |
+| `src/partition_graph.cu` | GPU (CUDA) | Full partition graph | **Parallel recursive partition generation on GPU threads**, split-derived edges, trie deduplication |
+| `src/partition_graph_omp.cpp` | CPU (OpenMP) | Full partition graph | DP counts, flat arrays, **Parallel partition generation with OpenMP threads**, all-pairs edge check |
 | `src/partition_graph_ompserial.cpp` | CPU (serial baseline) | Full partition graph | Same logic as the CUDA graph version, forced single-threaded |
 
 **Compile-time limits per file** (fixed-size arrays — see "Known
@@ -85,8 +86,8 @@ limitations" below for what happens if `n` exceeds these):
 
 - `partition_cuda.cu`: `N_MAX = 30`, `K_MAX = 30`, `MAX_COMBS = 2300`, `MAX_LEN = 30`
 - `partition_graph.cu`: `N_MAX = 25`, `K_MAX = 25`, `MAX_LEN = 25`, `MAX_COMBS = 2048`, `MAX_EDGES = 10000`, `TRIE_NODES = 12000`
-- `partition_graph_omp.cpp`: `N = 35`, `MAX_PARTS = N`
-- `partition_graph_ompserial.cpp`: `MAX_LEN = 45`, `MAX_COMBS = 300000`, `MAX_EDGES = 1000000`, `TRIE_NODES = 500000`
+- `partition_graph_omp.cpp`: `N = 45`, `MAX_PARTS = N`
+- `partition_graph_ompserial.cpp`: `MAX_LEN = 55`, `MAX_COMBS = 300000`, `MAX_EDGES = 1000000`, `TRIE_NODES = 500000`
 
 ## Scaling to larger machines
 
