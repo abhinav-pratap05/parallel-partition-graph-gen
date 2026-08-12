@@ -1,4 +1,4 @@
-# Partition Graph Generator
+# Parallel Partition Graph Generator
 
 This project studies **integer partition generation**,parallel partition generation,
 and **partition graph construction** using both **CUDA** and **OpenMP** implementations.
